@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { AddressBar } from "./address-bar";
 import { DeskScene } from "./desk-scene";
+import { GlassDrops } from "./glass-drops";
 import { DOMAIN, products, productUrl, type Product } from "./products";
 
 const GITHUB = "https://github.com/realthdat";
@@ -57,6 +58,7 @@ export default function Home() {
         </nav>
         <h1 className="wordmark">DATDEV</h1>
         <p className="lead">Small web apps that do one job well. Pick an address and go.</p>
+        <GlassDrops />
         <DeskScene />
       </header>
 

@@ -48,6 +48,9 @@ nav a:hover { text-decoration: underline; }
   line-height: 0.8; letter-spacing: -0.045em; text-align: center; white-space: nowrap;
   color: transparent; background: linear-gradient(#fff 15%, #86b0ff 90%); -webkit-background-clip: text; background-clip: text;
 }
+/* Giọt kính nằm trên chữ DATDEV, sau cảnh bàn làm việc */
+.drops { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.drops[data-on] { opacity: 1; }
 .lead {
   z-index: 2; margin-top: 1.25rem; max-width: 24ch;
   font-size: clamp(1.375rem, 2.6vw, 2.25rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.01em;
@@ -223,6 +226,7 @@ footer {
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .drops { transition: opacity 0.8s; }
   .bar button { transition: transform 0.15s, background 0.15s; }
   /* Cửa sổ dựng thẳng dần khi cuộn tới */
   @supports (animation-timeline: view()) {
