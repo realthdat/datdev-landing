@@ -45,7 +45,7 @@ const items: Item[] = [
 ];
 
 /** Thời gian nhân vật bay lên vào chỗ (giây) */
-const ME_DUR = 1.1;
+const ME_DUR = 1.8;
 
 /** Bàn làm việc tự lắp ráp: nhân vật bay từ dưới lên trước, vào chỗ rồi đồ vật mới bay vào quanh. */
 export function DeskScene() {
