@@ -1,0 +1,39 @@
+.stage {
+  --px: 0; --py: 0;
+  position: relative; aspect-ratio: 3 / 4; container-type: inline-size;
+}
+
+.me {
+  position: absolute; left: 8.1%; top: 22.6%; width: 83.5%; height: auto;
+  -webkit-mask-image: linear-gradient(#000 82%, transparent 99%);
+  mask-image: linear-gradient(#000 82%, transparent 99%);
+}
+
+/* Lớp ngoài cùng: lệch nhẹ theo con trỏ, tùy độ sâu */
+.item {
+  position: absolute;
+  translate: calc(var(--px) * var(--depth) * -0.45cqw) calc(var(--py) * var(--depth) * -0.45cqw);
+}
+.img { display: block; width: 100%; height: auto; filter: drop-shadow(0 1.6cqw 2cqw rgb(0 4 30 / 0.5)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .item { transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  /* Ngang và dọc dùng hai nhịp khác nhau nên quỹ đạo thành đường cong */
+  .x { animation: flyX var(--dur) cubic-bezier(0.12, 0.7, 0.25, 1) var(--at) backwards; }
+  .y { animation: flyY var(--dur) cubic-bezier(0.34, 0.1, 0.2, 1.06) var(--at) backwards; }
+  /* Đáp xong thì trôi lơ lửng rất nhẹ */
+  .img { animation: bob var(--bob) ease-in-out calc(var(--at) + var(--dur)) infinite; }
+}
+
+@keyframes flyX { from { translate: var(--fx) 0; } }
+@keyframes flyY {
+  from {
+    opacity: 0;
+    translate: 0 var(--fy);
+    transform: perspective(1200px) rotateY(var(--ry)) rotate(var(--rz)) scale(var(--s));
+  }
+  18% { opacity: 1; }
+}
+@keyframes bob {
+  50% { translate: 0 -0.9cqw; rotate: 0.6deg; }
+}
