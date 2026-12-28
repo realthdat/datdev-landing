@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {};
+// Trang tĩnh trên Cloudflare: không có máy chủ Next để tối ưu ảnh lúc chạy
+const nextConfig: NextConfig = { output: "export", images: { unoptimized: true } };
 
 export default nextConfig;
