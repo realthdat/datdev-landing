@@ -22,7 +22,7 @@ type Item = {
   from: [number, number];
   /** Góc lúc xuất phát: xoay phẳng, quay quanh trục dọc (độ), cỡ */
   pose: [number, number, number];
-  /** Bắt đầu và thời lượng bay (giây) */
+  /** Bắt đầu (tính từ lúc nhân vật đã vào chỗ) và thời lượng bay, theo giây */
   time: [number, number];
   /** Độ sâu: âm là sau lưng, dương là trước mặt; càng lớn càng lệch nhiều theo con trỏ */
   depth: number;
@@ -44,7 +44,10 @@ const items: Item[] = [
   { img: quote2, to: [72.4, 50.4, 24.8], from: [36, 4], pose: [8, -70, 1.9], time: [1.75, 1.2], depth: 9 },
 ];
 
-/** Bàn làm việc tự lắp ráp: đồ vật bay vào quanh nhân vật, riêng nhân vật luôn đứng yên. */
+/** Thời gian nhân vật bay lên vào chỗ (giây) */
+const ME_DUR = 1.1;
+
+/** Bàn làm việc tự lắp ráp: nhân vật bay từ dưới lên trước, vào chỗ rồi đồ vật mới bay vào quanh. */
 export function DeskScene() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -69,7 +72,7 @@ export function DeskScene() {
       "--rz": `${it.pose[0]}deg`,
       "--ry": `${it.pose[1]}deg`,
       "--s": it.pose[2],
-      "--at": `${it.time[0]}s`,
+      "--at": `${(ME_DUR + it.time[0]).toFixed(2)}s`,
       "--dur": `${it.time[1]}s`,
       "--depth": it.depth,
       "--bob": `${5 + (i % 4) * 0.8}s`,
@@ -86,7 +89,7 @@ export function DeskScene() {
   };
 
   return (
-    <div className={`stage ${s.stage}`} ref={ref}>
+    <div className={`stage ${s.stage}`} ref={ref} style={{ "--me": `${ME_DUR}s` } as CSSProperties}>
       {items.filter((it) => it.depth < 0).map(place)}
       <Image className={s.me} src={me} alt="Dat sitting in a desk chair, facing the camera" sizes="(orientation: landscape) 67vh, 84vw" preload />
       {items.filter((it) => it.depth > 0).map(place)}
