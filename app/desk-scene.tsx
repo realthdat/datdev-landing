@@ -44,6 +44,48 @@ const items: Item[] = [
   { img: quote2, to: [72.4, 50.4, 24.8], from: [36, 4], pose: [8, -70, 1.9], time: [1.75, 1.2], depth: 9 },
 ];
 
+const midX = (it: Item) => it.to[0] + it.to[2] / 2;
+const back = items.filter((it) => it.depth < 0).sort((a, b) => midX(a) - midX(b));
+const front = items.filter((it) => it.depth > 0).sort((a, b) => midX(b) - midX(a));
+/** Thứ tự đứng trên vòng bay: nửa trước (phải sang trái) rồi nửa sau (trái sang phải) */
+const ring = [...front, ...back];
+
+const smooth = (t: number) => {
+  const c = Math.min(1, Math.max(0, t));
+  return c * c * (3 - 2 * c);
+};
+
+/** Cho đồ vật bay 2 vòng quanh nhân vật, vòng ra trước rồi ra sau lưng, xong về đúng chỗ cũ. */
+function orbit(stage: HTMLElement) {
+  const busy = stage.getAnimations({ subtree: true }).some((a) => !(a instanceof CSSTransition) && a.effect?.getComputedTiming().endTime !== Infinity);
+  if (busy || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const steps = 90;
+  stage.querySelectorAll<HTMLElement>("[data-ring]").forEach((el) => {
+    const i = Number(el.dataset.ring);
+    const { img, to } = ring[i];
+    // Tâm vật lúc đứng yên, đơn vị cqw (khung cao 4/3 bề rộng)
+    const homeX = midX(ring[i]);
+    const homeY = (to[1] * 4) / 3 + (to[2] * img.height) / img.width / 2;
+    const path: Keyframe[] = [];
+    const layer: Keyframe[] = [];
+    for (let k = 0; k <= steps; k++) {
+      const t = k / steps;
+      // Rời chỗ và về chỗ ở hai đầu, quay ở giữa
+      const out = smooth(t / 0.18) * smooth((1 - t) / 0.18);
+      const angle = ((20 + (360 / ring.length) * i) * Math.PI) / 180 - 4 * Math.PI * smooth((t - 0.08) / 0.84);
+      const side = Math.cos(angle);
+      const near = Math.sin(angle);
+      const x = (50 + 58 * side - homeX) * out;
+      const y = (70 + 24 * near - 7 * side - homeY) * out;
+      path.push({ transform: `translate(${x.toFixed(2)}cqw, ${y.toFixed(2)}cqw) rotate(${(10 * side * out).toFixed(2)}deg) scale(${(1 + (0.22 * near - 0.12) * out).toFixed(3)})` });
+      layer.push({ zIndex: near < 0 ? Math.floor(near * 10) : Math.ceil(near * 10) + 1 });
+    }
+    el.animate(path, 5200);
+    el.animate(layer, 5200);
+  });
+}
+
 /** Thời gian nhân vật bay lên vào chỗ (giây) */
 const ME_DUR = 1.8;
 
@@ -57,8 +99,23 @@ export function DeskScene() {
       ref.current?.style.setProperty("--px", String(e.clientX / innerWidth - 0.5));
       ref.current?.style.setProperty("--py", String(e.clientY / innerHeight - 0.5));
     };
+    // Hiệu ứng ẩn: 3 lần click liền nhau trong màn đầu trang
+    let clicks: number[] = [];
+    const secret = (e: MouseEvent) => {
+      const at = e.target as Element;
+      if (!ref.current || !at.closest(".hero") || at.closest("a, button, input")) return;
+      clicks = [...clicks.filter((t) => e.timeStamp - t < 900), e.timeStamp];
+      if (clicks.length < 3) return;
+      clicks = [];
+      getSelection()?.removeAllRanges();
+      orbit(ref.current);
+    };
     addEventListener("pointermove", follow, { passive: true });
-    return () => removeEventListener("pointermove", follow);
+    addEventListener("click", secret);
+    return () => {
+      removeEventListener("pointermove", follow);
+      removeEventListener("click", secret);
+    };
   }, []);
 
   const place = (it: Item, i: number) => {
@@ -78,7 +135,7 @@ export function DeskScene() {
       "--bob": `${5 + (i % 4) * 0.8}s`,
     } as CSSProperties;
     return (
-      <div key={it.img.src} className={s.item} style={style}>
+      <div key={it.img.src} className={s.item} style={style} data-ring={ring.indexOf(it)}>
         <div className={s.x}>
           <div className={s.y}>
             <Image className={s.img} src={it.img} alt="" sizes={`(orientation: landscape) ${Math.ceil(w * 0.8)}vh, ${Math.ceil(w)}vw`} loading="eager" />

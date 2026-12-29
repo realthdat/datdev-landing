@@ -33,7 +33,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* Màn mở đầu: chữ DATDEV ở sau, cảnh bàn làm việc ở trước */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
-  min-height: 100svh;
+  min-height: 100svh; touch-action: manipulation;
   display: flex; flex-direction: column;
   padding: 1rem var(--gutter) 0;
   background: linear-gradient(transparent 82%, var(--ink)), radial-gradient(75% 60% at 50% 58%, #1f5cff, #0a2ab0 42%, rgb(3 10 38 / 0) 100%), var(--ink);
