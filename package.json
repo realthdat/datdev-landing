@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/keep-previous-assets.mjs",
     "start": "next start",
     "lint": "eslint"
   },
