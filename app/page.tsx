@@ -4,6 +4,7 @@ import { AddressBar } from "./address-bar";
 import { DeskScene } from "./desk-scene";
 import { GlassDrops } from "./glass-drops";
 import { DOMAIN, products, productUrl, type Product } from "./products";
+import { TypingLead } from "./typing-lead";
 
 const GITHUB = "https://github.com/realthdat";
 const LINKEDIN = "https://www.linkedin.com/in/realthdat/";
@@ -57,7 +58,7 @@ export default function Home() {
           <a href={GITHUB}>GitHub</a>
         </nav>
         <h1 className="wordmark">DATDEV</h1>
-        <p className="lead">Small web apps that do one job well. Pick an address and go.</p>
+        <TypingLead />
         <GlassDrops />
         <DeskScene />
       </header>

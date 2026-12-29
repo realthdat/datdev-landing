@@ -56,6 +56,21 @@ nav a:hover { text-decoration: underline; }
   font-size: clamp(1.375rem, 2.6vw, 2.25rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.01em;
   text-wrap: balance;
 }
+.lead { display: grid; }
+/* Không cân dòng: cân dòng làm con trỏ rơi xuống dòng dưới khi gõ xong */
+.typing { grid-area: 1 / 1; visibility: hidden; text-wrap: wrap; }
+.typing[data-now] .typed { visibility: visible; }
+.typing[data-now] .typed::after {
+  content: ""; position: absolute; width: 0.08em; height: 1em; margin: 0.12em 0 0 0.06em;
+  border-radius: 1px; background: #86b0ff;
+}
+.typing[data-now] .typed[data-idle]::after { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+/* Giảm chuyển động hoặc không có JavaScript: hiện sẵn câu đầu */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .typing[data-now] .untyped { visibility: visible; }
+  .typing[data-now] .typed::after { display: none; }
+}
 .hero .stage { --stage: min(100vw, 56svh); width: var(--stage); margin: auto calc(50% - var(--stage) / 2) 3.75rem; flex: none; }
 
 /* Thanh địa chỉ bằng kính */
