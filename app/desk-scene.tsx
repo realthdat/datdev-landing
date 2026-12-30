@@ -73,7 +73,8 @@ function orbit(stage: HTMLElement) {
       const t = k / steps;
       // Rời chỗ và về chỗ ở hai đầu, quay ở giữa
       const out = smooth(t / 0.18) * smooth((1 - t) / 0.18);
-      const angle = ((20 + (360 / ring.length) * i) * Math.PI) / 180 - 4 * Math.PI * smooth((t - 0.08) / 0.84);
+      // Lệch 10 độ để không vật nào có chỗ đứng nằm trên ranh giới trước/sau (0 và 180 độ)
+      const angle = ((10 + (360 / ring.length) * i) * Math.PI) / 180 - 4 * Math.PI * smooth((t - 0.08) / 0.84);
       const side = Math.cos(angle);
       const near = Math.sin(angle);
       const x = (50 + 58 * side - homeX) * out;
