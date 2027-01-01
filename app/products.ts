@@ -24,6 +24,13 @@ export const products: Product[] = [
       "Turn a link, a note, your Wi-Fi or a contact card into a code the person next to you can scan. Everything stays in your browser.",
     date: "2026-12-16",
   },
+  {
+    slug: "lucky-draw",
+    name: "Pick a lucky envelope",
+    description:
+      "A Vietnamese Lunar New Year tradition in 3D. Pick a red envelope from the blossom tree and see what luck it holds.",
+    date: "2027-01-01",
+  },
 ];
 
 export const productUrl = (slug: string) => `https://${slug}.${DOMAIN}`;
